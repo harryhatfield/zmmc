@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFranchiseForm();
   initLeadTracking();
   initHeroVideoSound();
+  initTabs();
   initCookieConsent();
 });
 
@@ -306,6 +307,33 @@ function initLeadTracking() {
     fields.forEach((field) => {
       const input = form.elements[field];
       if (input) input.value = params.get(field) || "";
+    });
+  });
+}
+
+/* ---- Tabbed comparison (home page) ---- */
+function initTabs() {
+  document.querySelectorAll("[data-tabs]").forEach((group) => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+
+    function select(index) {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (panels[i]) panels[i].hidden = !on;
+      });
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(i));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const next = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        select(next);
+        tabs[next].focus();
+      });
     });
   });
 }
