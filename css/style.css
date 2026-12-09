@@ -667,6 +667,15 @@ section { padding: 96px 0; }
    Home page
    ========================================================================== */
 
+/* As seen in (press) */
+.press { padding: 40px 0; border-bottom: 1px solid var(--line); }
+.press .container { display: flex; align-items: center; gap: 24px 56px; flex-wrap: wrap; }
+.press-label { font-family: var(--font-body); font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.22em; color: var(--earth); margin: 0; }
+.press-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 48px; }
+.press-list a { display: inline-flex; align-items: center; font-family: var(--font-heading); font-size: 1.7rem; font-weight: 500; line-height: 1; color: var(--green); opacity: 0.8; transition: opacity 0.2s ease; }
+.press-list a:hover { opacity: 1; }
+.press-list img { height: 28px; width: auto; }
+
 /* Two ways to raise a chicken: tabbed comparison */
 .tabs { display: inline-flex; border: 1px solid var(--green); margin-bottom: 48px; }
 .tab-btn {
