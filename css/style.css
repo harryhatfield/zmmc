@@ -742,6 +742,15 @@ section { padding: 96px 0; }
   .route:first-child { border-top: 0; }
 }
 
+/* Butcher quotes */
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 8px; }
+.quote { margin: 0; display: flex; flex-direction: column; }
+.quote blockquote { margin: 0 0 24px; }
+.quote blockquote p { font-family: var(--font-heading); font-style: italic; font-size: 1.5rem; line-height: 1.35; color: var(--green); margin: 0; }
+.quote figcaption { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--sage); }
+.quote figcaption strong { display: block; color: var(--green); font-weight: 600; }
+@media (max-width: 860px) { .quotes { grid-template-columns: 1fr; gap: 40px; } }
+
 /* Our story */
 .story { display: grid; grid-template-columns: 1fr 1fr; padding: 0; background: var(--tan); }
 .story-photo { position: relative; min-height: 460px; background: var(--tan-dark); }
