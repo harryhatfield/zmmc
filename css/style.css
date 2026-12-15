@@ -972,6 +972,8 @@ section { padding: 96px 0; }
 .post-back { display: inline-block; margin-bottom: 22px; font-size: 0.8rem; font-weight: 500; color: var(--gold); }
 .post-back:hover { text-decoration: underline; text-underline-offset: 4px; }
 .post-byline { color: var(--moss); font-size: 0.95rem; margin: 22px 0 0; }
+.post-byline-photo { display: flex; align-items: center; gap: 14px; }
+.post-byline-photo img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(201, 169, 97, 0.5); }
 
 .post-content { max-width: 720px; margin: 0 auto; }
 .post-content > :first-child { margin-top: 0; }
@@ -986,6 +988,8 @@ section { padding: 96px 0; }
 .post-content blockquote p { font-family: var(--font-heading); font-style: italic; font-size: 1.65rem; line-height: 1.35; color: var(--green); margin: 0; }
 .post-content figure { margin: 2.2em 0; }
 .post-content figure img { display: block; width: 100%; height: auto; border-radius: 0; }
+.post-content figure.figure-portrait { max-width: 60%; margin-left: auto; margin-right: auto; }
+@media (max-width: 600px) { .post-content figure.figure-portrait { max-width: 85%; } }
 .post-content figcaption { margin-top: 10px; font-size: 0.85rem; color: var(--sage); }
 .post-content blockquote ul, .post-content blockquote ol { margin-bottom: 0.4em; }
 .post-content blockquote > :last-child { margin-bottom: 0; }

@@ -76,6 +76,38 @@ def image_src(path, slug):
     return "/assets/blog/%s/%s" % (slug, path)
 
 
+def image_size(src):
+    """(width, height) of a local JPEG or PNG under the site root, or None. No third-party packages."""
+    if not src.startswith("/") or src.startswith("//"):
+        return None
+    try:
+        data = (ROOT / src.lstrip("/")).read_bytes()
+    except OSError:
+        return None
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7 or marker == 0xFF:
+                i += 1 if marker == 0xFF else 2
+                continue
+            length = int.from_bytes(data[i + 2:i + 4], "big")
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+            i += 2 + length
+    return None
+
+
+def size_attrs(src):
+    wh = image_size(src)
+    return ' width="%d" height="%d"' % wh if wh else ""
+
+
 def render_md(text, slug):
     """Block markdown: ## / ### headings, paragraphs, lists, > quotes, ---, and ![alt](img "caption")."""
     lines = text.replace("\r\n", "\n").split("\n")
@@ -100,7 +132,9 @@ def render_md(text, slug):
         m = re.match(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$', line)
         if m:
             alt, src, cap = m.group(1), image_src(m.group(2), slug), m.group(3)
-            fig = '<figure><img src="%s" alt="%s" loading="lazy">' % (esc(src), esc(alt))
+            wh = image_size(src)
+            cls = ' class="figure-portrait"' if wh and wh[1] > wh[0] else ""
+            fig = '<figure%s><img src="%s" alt="%s"%s loading="lazy">' % (cls, esc(src), esc(alt), size_attrs(src))
             if cap:
                 fig += "<figcaption>%s</figcaption>" % inline(cap)
             out.append(fig + "</figure>")
@@ -189,6 +223,7 @@ def parse_post(path):
         "image": image_src(image, slug) if image else "",
         "image_alt": meta.get("image_alt", ""),
         "author": meta.get("author", DEFAULT_AUTHOR),
+        "author_image": image_src(meta["author_image"], slug) if meta.get("author_image") else "",
         "draft": meta.get("draft", "").lower() in ("true", "yes", "1"),
         "body_html": render_md(body, slug),
         "minutes": max(1, round(words / 220)),
@@ -315,11 +350,11 @@ def post_main(p, newer, older):
 <section style="padding-top:56px; padding-bottom:0;">
   <div class="container" style="max-width:980px;">
     <div class="photo-banner" style="aspect-ratio:16 / 9;">
-      <img src="%s" alt="%s">
+      <img src="%s" alt="%s"%s>
     </div>
   </div>
 </section>
-""" % (esc(p["image"]), esc(p["image_alt"]))
+""" % (esc(p["image"]), esc(p["image_alt"]), size_attrs(p["image"]))
     nav = []
     if newer:
         nav.append('<a class="post-nav-newer" href="/blog/%s.html"><span>Newer post</span>%s</a>' % (newer["slug"], esc(newer["title"])))
@@ -329,12 +364,17 @@ def post_main(p, newer, older):
         nav.append('<a class="post-nav-older" href="/blog/%s.html"><span>Older post</span>%s</a>' % (older["slug"], esc(older["title"])))
     postnav = '\n    <nav class="post-nav" aria-label="More posts">%s</nav>' % "".join(nav) if (newer or older) else ""
     lede = '\n    <p class="lede">%s</p>' % esc(p["excerpt"]) if p["excerpt"] else ""
+    if p["author_image"]:
+        byline = '<p class="post-byline post-byline-photo"><img src="%s" alt=""%s><span>By %s</span></p>' % (
+            esc(p["author_image"]), size_attrs(p["author_image"]), esc(p["author"]))
+    else:
+        byline = '<p class="post-byline">By %s</p>' % esc(p["author"])
     return """<section class="hero" style="padding-bottom:70px;">
   <div class="container" style="max-width:820px;">
     <a class="post-back" href="/blog/">&larr; All posts</a>
     <span class="eyebrow" style="display:block;">{date} &middot; {mins} min read</span>
     <h1>{title}</h1>{lede}
-    <p class="post-byline">By {author}</p>
+    {byline}
   </div>
 </section>
 {hero_img}
@@ -345,7 +385,7 @@ def post_main(p, newer, older):
     </article>{postnav}
     <p class="text-center" style="margin-top:44px;"><a class="btn btn-outline-dark" href="/blog/">Back to the blog</a></p>
   </div>
-</section>""".format(date=fmt_date(p["date"]), mins=p["minutes"], title=esc(p["title"]), lede=lede, author=esc(p["author"]),
+</section>""".format(date=fmt_date(p["date"]), mins=p["minutes"], title=esc(p["title"]), lede=lede, byline=byline,
                       hero_img=hero_img, pad="padding-top:56px;" if not p["image"] else "padding-top:48px;", body=p["body_html"], postnav=postnav)
 
 

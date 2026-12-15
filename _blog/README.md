@@ -23,6 +23,7 @@ excerpt: One or two sentences shown on the blog list and in search results (opti
 image: hero.jpg
 image_alt: Describe the picture for screen readers
 author: Harry, The Zero Miles Meat Company
+author_image: harry.jpg
 draft: true
 ---
 
@@ -33,6 +34,9 @@ Body text in simple Markdown.
 * `image` is the featured picture (a bare file name means `assets/blog/<slug>/<file>`).
 * `draft: true` keeps a post out of the build until the line is removed.
 * If `excerpt` is left out, the first paragraph is used.
+* `author_image` adds a small round photo beside the byline (a square crop, about 400px, works best).
+* Images get width and height set automatically. Portrait (taller than wide) images are shown at
+  about 60% of the column so they don't dominate on desktop.
 
 Supported Markdown: `##` and `###` headings, paragraphs, `**bold**`, `*italic*`, `[links](https://...)`,
 `-` bullet lists, `1.` numbered lists, `> quotes`, `---` dividers, and images on their own line with an
