@@ -63,7 +63,7 @@ NEPLUVI ended its warning by saying that competitiveness will decide who capture
 
 ## Find out more
 
-If you farm and want to see the system working, our 2027 Discovery Days run every other Saturday from late April to the end of June at Hampton Estate in Surrey, which will also be our Demonstration and Training Site. Places are for farmers genuinely looking to start in the 2028 season.
+If you farm and want to see the system working, our [2027 Discovery Days](/franchise.html#enquire) run every other Saturday from late April to the end of June at Hampton Estate in Surrey, which will also be our Demonstration and Training Site. Places are for farmers genuinely looking to start in the 2028 season.
 
 We will also be talking about small-scale production versus factory farming in a Farmers Weekly webinar on 23 February 2027.
 
