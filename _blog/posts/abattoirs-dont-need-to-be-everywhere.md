@@ -45,6 +45,6 @@ But I do think on-farm processing belongs in the conversation. If government is 
 
 Our aim is simple: meat, raised and sold as close to home as possible. Losing local abattoirs pushes in the opposite direction, towards fewer, bigger plants and longer supply chains, and that is bad for welfare, bad for rural jobs and bad for the resilience of British food.
 
-If you raise poultry and you are tired of watching your route to market get longer every year, I would like to hear from you. Get in touch at [info@thezeromilesmeatcompany.co.uk](mailto:info@thezeromilesmeatcompany.co.uk) or [register your interest in a Discovery Day](/franchise.html#enquire) on the farm.
+If you raise poultry and you are tired of watching your route to market get longer every year, I would like to hear from you. Get in touch at [info@thezeromilesmeatcompany.co.uk](mailto:info@thezeromilesmeatcompany.co.uk) or [register your interest in a Discovery Day](https://book.thezeromilesmeatcompany.co.uk) on the farm.
 
 *Harry Hatfield*
