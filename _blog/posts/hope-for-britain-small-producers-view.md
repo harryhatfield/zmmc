@@ -80,7 +80,7 @@ The Prime Minister says control is the thread running through the whole plan. Fo
 
 ## Sources
 
-- [Hope for Britain: A ten year plan to take back control](https://www.gov.uk/official-documents) (Cabinet Office, December 2026, CP 1734)
+- [Hope for Britain: A ten year plan to take back control](/assets/docs/hope-for-britain-cp1734.pdf) (Cabinet Office, December 2026, CP 1734, PDF). Food is on page 109.
 - [PM pledges to increase food production in 10-year plan](https://www.fwi.co.uk/news/farm-policy/pm-pledges-to-increase-food-production-in-10-year-plan) (Farmers Weekly)
 - [Government cannot save every small abattoir, says Eagle](https://www.fwi.co.uk/news/government-cannot-save-every-small-abattoir-says-eagle) (Farmers Weekly)
 - [NFU Livestock Board chair on Defra Secretary’s abattoir comments](https://www.nfuonline.com/news/nfu-livestock-board-chair-on-defra-secretarys-abattoir-comment) (NFU, 4 December 2026)
