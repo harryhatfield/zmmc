@@ -9,7 +9,7 @@ author: Harry Hatfield, Managing Director and Co-Founder
 
 ## Why a chicken farmer read a 200-page government plan
 
-This week the government published Hope for Britain, its ten-year plan for the country. I raise pasture-raised chickens at Birchin Inhams Farm near Wokingham, and I co-founded The Zero Miles Meat Company, which puts poultry processing on the farm. So I read it with one question in mind. Will any of this make it easier for a small producer to grow food and sell it to people nearby?
+This week the government published Hope for Britain, its ten-year plan for the country. I raise pasture-raised chickens at Berkshire Broilers near Wokingham, and I co-founded The Zero Miles Meat Company, which puts poultry processing on the farm. So I read it with one question in mind. Will any of this make it easier for a small producer to grow food and sell it to people nearby?
 
 The short answer is: partly. The plan’s goals for food are ones most small producers would sign up to. But they don’t sit easily next to what the Defra Secretary told MPs about small abattoirs a fortnight ago. That gap is where small farms like mine either survive or don’t.
 
